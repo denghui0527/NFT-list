@@ -1,0 +1,49 @@
+npx hardhat run scripts/deploy.ts --network sepolia
+◇ injected env (3) from .env // tip: ⌁ auth for agents [www.vestauth.com]
+
+============================================================
+NFT Auction Market — Deployment
+============================================================
+Chain ID: 11155111 (testnet/mainnet)
+Deployer: 0x05Ea984a85a40cDe91203D0f87A57747aBD543D3
+Balance: 10.954484249278740148 ETH
+
+1. Using real Chainlink Price Feeds (testnet)...
+   ETH/USD: 0x694AA1769357215DE4FAC081bf1f309aDC325306
+   USDC/USD: 0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E
+
+2. Deploying PriceOracle...
+   PriceOracle: 0xA222D307131770f13344b1A2818BA25828B855f1
+   Registering ETH/USD price feed...
+
+3. Deploying NFT Contract (UUPS Proxy)...
+   NFT Implementation: 0x4a5164a97D3866bc8E6A9C26eE1177d5092778bD
+   NFT Proxy: 0xB9BeE3Ad5DeD32853dee862d18C35995cA70c48b
+
+4. Deploying Auction Contract (UUPS Proxy)...
+   Auction Implementation: 0xF49634Ce1c44261a8f5D77671d0d83656fa8ADeb
+   Auction Proxy: 0x0B614616D1B21F693c918F677309b6F9d6261803
+
+============================================================
+DEPLOYMENT SUMMARY
+============================================================
+Chain ID:           11155111
+Deployer:           0x05Ea984a85a40cDe91203D0f87A57747aBD543D3
+PriceOracle:        0xA222D307131770f13344b1A2818BA25828B855f1
+NFT Proxy:          0xB9BeE3Ad5DeD32853dee862d18C35995cA70c48b
+Auction Proxy:      0x0B614616D1B21F693c918F677309b6F9d6261803
+ProxyFactory:       0x364E08EEcf993303f4E63d3d4412162baDbb83b5
+ETH/USD Feed:       0x694AA1769357215DE4FAC081bf1f309aDC325306
+USDC/USD Feed:      0xA2F78ab2355fe2f984D808B5CeE7FD0A93D5270E
+============================================================
+
+Next steps:
+1. Verify contracts on Etherscan (if on testnet)
+2. Fund the deployer account with ETH for gas
+3. Mint an NFT through the proxy: nft.connect(owner).safeMint(recipient)
+4. Create an auction through the proxy: auction.connect(seller).createAuction(...)
+
+For Sepolia verification:
+  npx hardhat verify 0xA222D307131770f13344b1A2818BA25828B855f1
+  npx hardhat verify 0xB9BeE3Ad5DeD32853dee862d18C35995cA70c48b
+  npx hardhat verify 0x0B614616D1B21F693c918F677309b6F9d6261803
